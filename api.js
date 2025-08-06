@@ -2,9 +2,13 @@
 require('dotenv').config();
 const express = require('express');
 const { createClient } = require('@supabase/supabase-js');
-
+const cors = require('cors');
 const app = express();
-
+app.use(cors({
+  origin: 'https://julianbullmagic.github.io', // Replace with your GitHub Pages URL
+  methods: ['GET', 'POST'],
+  allowedHeaders: ['Content-Type']
+}));
 // Middleware
 app.use(express.json());
 
