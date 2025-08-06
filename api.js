@@ -2,7 +2,7 @@
 const express = require('express');
 const { createClient } = require('@supabase/supabase-js');
 const fetch = require('node-fetch');
-
+require('dotenv').config();
 const app = express();
 
 // Parse JSON bodies
@@ -12,7 +12,7 @@ app.use(express.json());
 const SUPABASE_URL = process.env.SUPABASE_URL;
 const SUPABASE_KEY = process.env.SUPABASE_KEY;
 const OPENAI_API_KEY = process.env.OPENAI_API_KEY;
-
+console.log(process.env.SUPABASE_URL)
 if (!SUPABASE_URL || !SUPABASE_KEY) {
   console.error('⚠️ Missing Supabase credentials');
 }
