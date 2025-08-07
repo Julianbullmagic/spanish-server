@@ -29,8 +29,10 @@ const supabase = createClient(SUPABASE_URL, SUPABASE_KEY);
 // === GET /vocab ===
 app.get('/vocab', async (req, res) => {
   try {
-    const { data, error } = await supabase.from('spanish_vocab').select('*').order('created_at');
-    if (error) throw error;
+const { data, error } = await supabase
+  .from('spanish_vocab')
+  .select('*')
+  .order('created_at', { ascending: false }); // Newest first    if (error) throw error;
     res.json({ success: true, data });
   } catch (err) {
     console.error('Supabase error:', err);
